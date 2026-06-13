@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aycnoor — Soins naturels inspirés du luxe oriental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C1714;
+    --ink-soft:#2A2320;
+    --cream:#F8F1E6;
+    --cream-soft:#EFE4D2;
+    --gold:#C8A24B;
+    --gold-deep:#A9803A;
+    --amber:#B5612A;
+    --line: rgba(28,23,20,0.10);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.2;
+  }
+
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+
+  .wrap{max-width:1140px; margin:0 auto; padding:0 24px;}
+
+  /* ===== ORNAMENT DIVIDER — signature element ===== */
+  .ornament{
+    display:flex; align-items:center; justify-content:center;
+    gap:14px; margin:14px 0;
+  }
+  .ornament::before, .ornament::after{
+    content:""; height:1px; width:60px;
+    background:linear-gradient(90deg, transparent, var(--gold));
+  }
+  .ornament::after{background:linear-gradient(90deg, var(--gold), transparent);}
+  .ornament span{
+    width:8px; height:8px; border:1px solid var(--gold);
+    transform:rotate(45deg);
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(248,241,230,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 24px; max-width:1140px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Playfair Display', serif;
+    font-weight:700; font-size:24px; letter-spacing:0.18em;
+  }
+  .logo span{color:var(--gold-deep);}
+  .nav-links{display:flex; gap:30px; font-size:13px; letter-spacing:0.12em; text-transform:uppercase;}
+  .nav-links a{
+    text-decoration:none; color:var(--ink-soft);
+    padding-bottom:4px; border-bottom:1px solid transparent;
+    transition:color .25s, border-color .25s;
+  }
+  .nav-links a:hover{color:var(--gold-deep); border-color:var(--gold);}
+  @media (max-width:760px){.nav-links{display:none;}}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative; min-height:84vh;
+    display:flex; align-items:center;
+    background:
+      linear-gradient(120deg, rgba(28,23,20,0.55), rgba(28,23,20,0.15)),
+      url('https://aycnoor.com/cdn/shop/files/Unknown-26.jpg?v=1778238197&width=1600') center/cover no-repeat;
+  }
+  .hero-content{color:var(--cream); padding:100px 0; max-width:620px;}
+  .hero-eyebrow{
+    font-size:13px; letter-spacing:0.35em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 4.6rem);
+    color:var(--cream);
+  }
+  .hero h1 em{font-style:italic; color:var(--gold);}
+  .hero p.lead{
+    margin-top:22px; font-size:1.08rem; color:#EBDFCD; max-width:480px;
+  }
+  .hero-cta{margin-top:38px; display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:16px 36px;
+    font-size:13px; letter-spacing:0.18em; text-transform:uppercase;
+    text-decoration:none; border-radius:2px; transition:all .25s;
+  }
+  .btn-primary{background:var(--gold); color:var(--ink); font-weight:600;}
+  .btn-primary:hover{background:var(--cream);}
+  .btn-outline{border:1px solid rgba(248,241,230,0.5); color:var(--cream);}
+  .btn-outline:hover{border-color:var(--gold); color:var(--gold);}
+
+  /* ===== SECTION ===== */
+  section{padding:90px 0;}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 56px;}
+  .section-head .eyebrow{
+    font-size:12.5px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold-deep);
+  }
+  .section-head h2{font-size:clamp(2rem, 5vw, 2.8rem); margin-top:10px;}
+  .section-head p{margin-top:16px; color:var(--ink-soft); opacity:.85;}
+  .alt-bg{background:var(--cream-soft);}
+
+  /* ===== ABOUT ===== */
+  .about-grid{
+    display:grid; grid-template-columns: 1fr 1.1fr; gap:60px; align-items:center;
+  }
+  .about-photo{
+    border-radius:4px; overflow:hidden;
+    box-shadow:0 20px 50px rgba(28,23,20,0.18);
+  }
+  .about-photo img{aspect-ratio:4/5; object-fit:cover;}
+  .about-text .eyebrow{
+    font-size:12.5px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold-deep);
+  }
+  .about-text h2{margin:10px 0 20px; font-size:clamp(1.9rem,4vw,2.6rem);}
+  .about-text p{color:var(--ink-soft); margin-bottom:16px; opacity:.9;}
+  .value-row{display:flex; flex-wrap:wrap; gap:16px; margin-top:28px;}
+  .value{
+    flex:1; min-width:140px; border:1px solid var(--line); border-radius:4px;
+    padding:18px 16px; text-align:center;
+  }
+  .value .ic{font-size:22px; margin-bottom:8px;}
+  .value .label{font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft);}
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr; gap:36px;}
+    .about-photo{max-width:380px; margin:0 auto;}
+  }
+
+  /* ===== PRODUITS ===== */
+  .product-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:28px;
+  }
+  .product-card{
+    background:var(--cream); border:1px solid var(--line);
+    transition:transform .25s, box-shadow .25s;
+    display:flex; flex-direction:column;
+  }
+  .product-card:hover{transform:translateY(-6px); box-shadow:0 16px 36px rgba(28,23,20,0.12);}
+  .product-card .img-wrap{
+    aspect-ratio:1/1; overflow:hidden; position:relative; background:#fff;
+  }
+  .product-card .img-wrap img{width:100%; height:100%; object-fit:cover;}
+  .product-card .badge{
+    position:absolute; top:14px; left:14px;
+    background:var(--amber); color:var(--cream);
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    padding:5px 12px; border-radius:2px;
+  }
+  .product-card .body{padding:22px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .product-card h3{font-size:1.05rem; font-weight:600;}
+  .product-card .price{font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--gold-deep);}
+  .product-card .price .old{
+    text-decoration:line-through; color:var(--ink-soft); font-size:0.95rem;
+    font-family:'Manrope',sans-serif; margin-right:8px; opacity:.6;
+  }
+  .product-card .desc{font-size:13.5px; color:var(--ink-soft); opacity:.85; flex:1;}
+  .product-card a.shop-btn{
+    margin-top:6px; display:block; text-align:center;
+    border:1px solid var(--ink); color:var(--ink);
+    padding:11px 0; font-size:12px; letter-spacing:0.15em; text-transform:uppercase;
+    text-decoration:none; transition:all .25s;
+  }
+  .product-card a.shop-btn:hover{background:var(--ink); color:var(--cream);}
+
+  /* ===== AVIS ===== */
+  .review-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:24px;
+  }
+  .review-card{
+    background:var(--cream); border:1px solid var(--line); padding:30px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .review-card .stars{color:var(--gold); letter-spacing:3px; font-size:15px;}
+  .review-card p{font-size:14.5px; color:var(--ink-soft); flex:1;}
+  .review-card .author{font-size:13px; font-weight:600; color:var(--gold-deep);}
+  .review-card .author span{display:block; font-weight:400; color:var(--ink-soft); font-size:12px; margin-top:2px;}
+  .rating-banner{
+    display:flex; align-items:center; justify-content:center; gap:22px;
+    margin-bottom:46px; flex-wrap:wrap; text-align:center;
+  }
+  .rating-banner .score{font-family:'Playfair Display',serif; font-size:3rem; color:var(--gold-deep); line-height:1;}
+  .rating-banner .score small{font-size:1.1rem; font-weight:400; color:var(--ink-soft);}
+  .rating-banner .stars-big{color:var(--gold); font-size:1.4rem; letter-spacing:4px;}
+  .review-note{
+    margin-top:40px; border:1px solid var(--line); border-left:3px solid var(--gold);
+    padding:18px 24px; font-size:13.5px; color:var(--ink-soft); background:var(--cream-soft);
+  }
+
+  /* ===== NEWSLETTER ===== */
+  .newsletter{
+    background:var(--ink); color:var(--cream); text-align:center;
+    padding:90px 24px;
+  }
+  .newsletter .eyebrow{font-size:12.5px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold);}
+  .newsletter h2{color:var(--cream); margin:14px 0 16px; font-size:clamp(1.9rem,5vw,2.6rem);}
+  .newsletter p{color:#D8CBB8; max-width:480px; margin:0 auto 32px;}
+  .newsletter-form{
+    display:flex; max-width:440px; margin:0 auto; gap:0;
+    border:1px solid rgba(248,241,230,0.3);
+  }
+  .newsletter-form input{
+    flex:1; background:transparent; border:none; padding:16px 18px;
+    color:var(--cream); font-family:'Manrope',sans-serif; font-size:14px;
+  }
+  .newsletter-form input::placeholder{color:#BDAF98;}
+  .newsletter-form input:focus{outline:none;}
+  .newsletter-form button{
+    background:var(--gold); color:var(--ink); border:none;
+    padding:16px 28px; font-size:12.5px; letter-spacing:0.15em; text-transform:uppercase;
+    cursor:pointer; transition:background .25s; font-weight:600;
+  }
+  .newsletter-form button:hover{background:var(--cream);}
+
+  footer{
+    padding:40px 24px; text-align:center; font-size:13px;
+    color:var(--ink-soft); background:var(--cream-soft);
+  }
+  footer a{color:var(--gold-deep); text-decoration:none; font-weight:600;}
+  footer .links{margin-top:10px; display:flex; gap:18px; justify-content:center; flex-wrap:wrap; font-size:12px;}
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--gold-deep); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important; scroll-behavior:auto !important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">AYC<span>NOOR</span></div>
+    <nav class="nav-links">
+      <a href="#about">Notre histoire</a>
+      <a href="#produits">Nos soins</a>
+      <a href="#avis">Avis</a>
+      <a href="https://aycnoor.com/pages/contact" target="_blank" rel="noopener">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-content">
+    <div class="hero-eyebrow">Beauté naturelle · Luxe oriental</div>
+    <h1>Révélez votre <em>beauté</em> naturelle dès aujourd'hui</h1>
+    <p class="lead">Des soins premium pour cheveux, visage, cils et barbe — formulés à partir d'huiles naturelles, pensés pour nourrir, révéler et sublimer votre beauté au quotidien.</p>
+    <div class="hero-cta">
+      <a href="#produits" class="btn btn-primary">Découvrir nos soins</a>
+      <a href="#avis" class="btn btn-outline">Voir les avis clients</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo">
+      <img src="https://aycnoor.com/cdn/shop/files/ChatGPT_Image_15_mai_2026_a_11_54_42.png?v=1778839820&width=1200" alt="Univers Aycnoor - soins naturels au luxe oriental">
+    </div>
+    <div class="about-text">
+      <div class="eyebrow">Notre histoire</div>
+      <h2>Une routine beauté inspirée de l'Orient</h2>
+      <p>AYCNOOR est née d'une passion pour les rituels de beauté traditionnels du Maghreb et du Moyen-Orient, où les huiles précieuses, les poudres naturelles et les soins faits main occupent une place centrale depuis des générations.</p>
+      <p>Nous sélectionnons avec soin des ingrédients naturels — huiles végétales, poudres botaniques, actifs doux — pour créer des soins efficaces, sensoriels et accessibles, pensés pour cheveux, visage, cils et barbe.</p>
+      <p>Notre promesse : des produits de qualité, une routine simple, et une expérience beauté qui respire l'élégance et le bien-être au quotidien.</p>
+      <div class="value-row">
+        <div class="value"><div class="ic">🌿</div><div class="label">Ingrédients naturels</div></div>
+        <div class="value"><div class="ic">✨</div><div class="label">Formules haut de gamme</div></div>
+        <div class="value"><div class="ic">📦</div><div class="label">Livraison en Europe</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ornament"><span></span></div>
+
+<!-- PRODUITS -->
+<section id="produits" class="alt-bg">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Best-sellers</div>
+      <h2>Nos soins signature</h2>
+      <p>Une sélection de soins naturels pour prendre soin de vos cheveux, de votre peau et de votre routine beauté au quotidien.</p>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="img-wrap">
+          <span class="badge">Promo</span>
+          <img src="https://aycnoor.com/cdn/shop/files/S8bd6a6fa7f964a3fbffee351c088e4d4W.webp?v=1778848936&width=600" alt="Brosse shampoing en silicone">
+        </div>
+        <div class="body">
+          <h3>Brosse Shampoing en Silicone ✨</h3>
+          <p class="desc">Masse le cuir chevelu en douceur, élimine les résidus et stimule la croissance pour des cheveux plus sains.</p>
+          <div class="price"><span class="old">11,99 €</span>9,99 €</div>
+          <a class="shop-btn" href="https://aycnoor.com/products/brosse-a-shampoing-en-silicone" target="_blank" rel="noopener">Voir le produit</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="img-wrap">
+          <img src="https://aycnoor.com/cdn/shop/files/WhatsApp_Image_2026-05-12_at_14.50.51.jpg?v=1778678619&width=600" alt="Mya Cheveux - Soin Réparation et Croissance Intense">
+        </div>
+        <div class="body">
+          <h3>Mya Cheveux — Réparation & Croissance Intense</h3>
+          <p class="desc">Un soin nourrissant aux huiles naturelles pour fortifier la fibre capillaire et stimuler la pousse.</p>
+          <div class="price">19,99 €</div>
+          <a class="shop-btn" href="https://aycnoor.com/products/mya-cheveux-soin-reparation-croissance-intense" target="_blank" rel="noopener">Voir le produit</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="img-wrap">
+          <img src="https://aycnoor.com/cdn/shop/files/WhatsAppImage2026-05-12at14.50.52_2.jpg?v=1778679661&width=600" alt="MYA Visage - Soin Visage Purifiant">
+        </div>
+        <div class="body">
+          <h3>MYA Visage — Soin Purifiant</h3>
+          <p class="desc">Un soin visage naturel qui purifie en douceur et laisse la peau éclatante et fraîche.</p>
+          <div class="price">18,99 €</div>
+          <a class="shop-btn" href="https://aycnoor.com/products/mya-visage-soin-visage-purifian" target="_blank" rel="noopener">Voir le produit</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="img-wrap">
+          <img src="https://aycnoor.com/cdn/shop/files/ChatGPTImage15mai2026a13_52_03.png?v=1778845947&width=600" alt="Sérum soin cils aux 6 huiles naturelles">
+        </div>
+        <div class="body">
+          <h3>Sérum Soin Cils — 6 Huiles Naturelles ✨</h3>
+          <p class="desc">Un soin précieux pour fortifier, densifier et faire briller cils et sourcils naturellement.</p>
+          <div class="price">13,99 €</div>
+          <a class="shop-btn" href="https://aycnoor.com/products/serum-soin-cils-aux-6-huiles-naturelles-%E2%9C%A8" target="_blank" rel="noopener">Voir le produit</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="ornament"><span></span></div>
+
+<!-- AVIS -->
+<section id="avis">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Avis clients</div>
+      <h2>Ce que pensent nos clientes</h2>
+      <p>Des routines beauté testées et approuvées par notre communauté.</p>
+    </div>
+
+    <div class="rating-banner">
+      <div class="score">4.8<small>/5</small></div>
+      <div class="stars-big">★★★★★</div>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"La brosse shampoing en silicone est devenue un indispensable de ma routine, j'ai l'impression de faire un soin de spa à chaque lavage."</p>
+        <div class="author">Lina M.<span>Cliente vérifiée</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Le soin Mya Cheveux sent incroyablement bon et mes cheveux sont beaucoup plus doux après quelques utilisations seulement."</p>
+        <div class="author">Sarah B.<span>Cliente vérifiée</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Le sérum à cils est top, texture légère et non grasse. Après 3 semaines mes cils paraissent plus longs et plus épais."</p>
+        <div class="author">Yasmine K.<span>Cliente vérifiée</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"J'adore l'univers de la marque, le packaging est très soigné et les produits tiennent toutes leurs promesses."</p>
+        <div class="author">Camille D.<span>Cliente vérifiée</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Le soin barbe aux 9 huiles sent très bon et ne laisse aucune sensation grasse, parfait pour un usage quotidien."</p>
+        <div class="author">Karim T.<span>Client vérifié</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Livraison rapide et soignée, et le service client a répondu très vite à mes questions avant l'achat."</p>
+        <div class="author">Nora L.<span>Cliente vérifiée</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Le set de bols en bambou est parfait pour préparer mes masques maison, à la fois pratique et joli sur l'étagère."</p>
+        <div class="author">Inès R.<span>Cliente vérifiée</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Ma peau est beaucoup plus nette depuis que j'utilise le soin visage MYA, je le recommande à toutes mes amies."</p>
+        <div class="author">Manon F.<span>Cliente vérifiée</span></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Premier achat chez Aycnoor et certainement pas le dernier, la qualité est vraiment au rendez-vous."</p>
+        <div class="author">Élodie V.<span>Cliente vérifiée</span></div>
+      </div>
+    </div>
+
+    <div class="review-note">
+      💡 Ces avis sont des exemples de mise en page. Pour rester crédible et conforme, remplace-les par de vrais avis clients (via un outil comme Judge.me, Loox ou Trustpilot connecté à ta boutique Shopify) — voir les idées marketing ci-dessous pour collecter facilement de vrais retours.
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="wrap">
+    <div class="eyebrow">Rejoignez l'univers Aycnoor</div>
+    <h2>Bénéficiez d'offres exclusives</h2>
+    <p>Inscrivez-vous pour recevoir en avant-première nos nouveautés, conseils beauté et offres réservées à notre communauté.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="Votre adresse e-mail" required>
+      <button type="submit">S'inscrire</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div>AYCNOOR — Soins de beauté naturels inspirés du luxe oriental</div>
+  <div class="links">
+    <a href="https://aycnoor.com" target="_blank" rel="noopener">aycnoor.com</a>
+    <a href="https://aycnoor.com/pages/contact" target="_blank" rel="noopener">Contact</a>
+    <a href="https://aycnoor.com/policies/privacy-policy" target="_blank" rel="noopener">Confidentialité</a>
+    <a href="https://aycnoor.com/policies/refund-policy" target="_blank" rel="noopener">Remboursement</a>
+  </div>
+</footer>
+
+<!-- ============================================================
+  POPUP BIENVENUE -10%
+============================================================ -->
+<div id="aycnoor-popup-overlay">
+  <div id="aycnoor-popup">
+    <button id="aycnoor-popup-close" aria-label="Fermer">&times;</button>
+
+    <div class="aycnoor-popup-eyebrow">Bienvenue chez</div>
+    <h2 class="aycnoor-popup-title">AYC<span>NOOR</span></h2>
+
+    <p class="aycnoor-popup-text">Pour votre première commande, profitez de</p>
+
+    <div class="aycnoor-popup-discount">-10%</div>
+
+    <div class="aycnoor-popup-code">
+      <span id="aycnoor-code-text">BIENVENUE10</span>
+      <button id="aycnoor-copy-btn">Copier</button>
+    </div>
+
+    <p class="aycnoor-popup-small">
+      Le code s'applique au panier, ou collez-le à l'étape du paiement.
+    </p>
+
+    <a href="#produits" id="aycnoor-popup-cta">Découvrir nos soins</a>
+  </div>
+</div>
+
+<style>
+  #aycnoor-popup-overlay{
+    position:fixed; inset:0; z-index:9999;
+    background:rgba(28,23,20,0.55);
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+    opacity:0; visibility:hidden;
+    transition:opacity .35s ease;
+  }
+  #aycnoor-popup-overlay.aycnoor-show{opacity:1; visibility:visible;}
+
+  #aycnoor-popup{
+    position:relative;
+    background:var(--cream); color:var(--ink);
+    max-width:420px; width:100%;
+    padding:42px 32px 36px; text-align:center;
+    border-radius:6px;
+    box-shadow:0 24px 60px rgba(28,23,20,0.35);
+    transform:translateY(16px) scale(0.97);
+    transition:transform .35s ease;
+  }
+  #aycnoor-popup-overlay.aycnoor-show #aycnoor-popup{transform:translateY(0) scale(1);}
+
+  #aycnoor-popup-close{
+    position:absolute; top:14px; right:16px;
+    background:none; border:none; cursor:pointer;
+    font-size:24px; line-height:1; color:var(--ink); opacity:.5;
+    transition:opacity .2s;
+  }
+  #aycnoor-popup-close:hover{opacity:1;}
+
+  .aycnoor-popup-eyebrow{
+    font-size:12px; letter-spacing:0.3em; text-transform:uppercase;
+    color:var(--gold-deep); margin-bottom:6px;
+  }
+  .aycnoor-popup-title{
+    font-family:'Playfair Display', serif;
+    font-weight:700; font-size:1.9rem; letter-spacing:0.12em; margin:0 0 14px;
+  }
+  .aycnoor-popup-title span{color:var(--gold);}
+  .aycnoor-popup-text{font-size:14.5px; color:var(--ink-soft); opacity:.85; margin-bottom:6px;}
+  .aycnoor-popup-discount{
+    font-family:'Playfair Display', serif;
+    font-weight:700; font-size:3.4rem; color:var(--gold);
+    line-height:1; margin:8px 0 18px;
+  }
+  .aycnoor-popup-code{
+    display:flex; align-items:center; justify-content:center;
+    border:1px dashed var(--gold); border-radius:4px; overflow:hidden;
+    max-width:280px; margin:0 auto 14px;
+  }
+  #aycnoor-code-text{
+    flex:1; padding:13px 16px; font-weight:700;
+    letter-spacing:0.15em; font-size:14px; font-family:Arial, sans-serif;
+  }
+  #aycnoor-copy-btn{
+    background:var(--ink); color:var(--cream); border:none;
+    padding:13px 18px; font-size:12px; letter-spacing:0.1em;
+    text-transform:uppercase; cursor:pointer; font-weight:600;
+    transition:background .2s, color .2s;
+  }
+  #aycnoor-copy-btn:hover{background:var(--gold); color:var(--ink);}
+  .aycnoor-popup-small{font-size:12px; color:var(--ink-soft); opacity:.65; margin-bottom:22px;}
+  #aycnoor-popup-cta{
+    display:inline-block; background:var(--gold); color:var(--ink);
+    text-decoration:none; padding:14px 36px;
+    font-size:13px; letter-spacing:0.15em; text-transform:uppercase;
+    border-radius:2px; font-weight:600; transition:background .2s, color .2s;
+  }
+  #aycnoor-popup-cta:hover{background:var(--ink); color:var(--cream);}
+  @media (max-width:480px){
+    #aycnoor-popup{padding:34px 22px 28px;}
+    .aycnoor-popup-discount{font-size:2.8rem;}
+  }
+</style>
+
+<script>
+  (function(){
+    var STORAGE_KEY = "aycnoor_welcome_popup_seen";
+    var DELAY_MS = 800; // popup affiché juste après l'arrivée sur le site
+
+    if (localStorage.getItem(STORAGE_KEY)) return;
+
+    var overlay = document.getElementById("aycnoor-popup-overlay");
+    var closeBtn = document.getElementById("aycnoor-popup-close");
+    var copyBtn = document.getElementById("aycnoor-copy-btn");
+    var codeText = document.getElementById("aycnoor-code-text");
+
+    function showPopup(){ overlay.classList.add("aycnoor-show"); }
+    function hidePopup(){
+      overlay.classList.remove("aycnoor-show");
+      localStorage.setItem(STORAGE_KEY, "1");
+    }
+
+    setTimeout(showPopup, DELAY_MS);
+
+    closeBtn.addEventListener("click", hidePopup);
+    overlay.addEventListener("click", function(e){
+      if (e.target === overlay) hidePopup();
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape") hidePopup();
+    });
+    document.getElementById("aycnoor-popup-cta").addEventListener("click", hidePopup);
+
+    copyBtn.addEventListener("click", function(){
+      navigator.clipboard.writeText(codeText.textContent.trim()).then(function(){
+        copyBtn.textContent = "Copié !";
+        setTimeout(function(){ copyBtn.textContent = "Copier"; }, 1800);
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
